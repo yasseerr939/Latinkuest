@@ -1,4 +1,4 @@
-const VERSION='latinkuest-3.0.0';
+const VERSION='latinkuest-3.0.1';
 const FILES=['./','./index.html','./style.css','./data.js','./app.js','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion.html'];
 const SCOPE=self.registration.scope,allowed=new Set(FILES.map(x=>new URL(x,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'}))))));
