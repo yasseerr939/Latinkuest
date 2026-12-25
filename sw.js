@@ -1,9 +1,9 @@
-const VERSION='latinkuest-4.0.1';
-const FILES=['./','./index.html','./style-academy.css','./data.js','./app-academy.js','./expansion.js','./academy.js','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion.html'];
+const VERSION='latinkuest-4.0.2';
+const FILES=['./','./index.html','./style-academy.css?v=402','./data.js?v=402','./app-academy.js?v=402','./expansion.js?v=402','./academy.js?v=402','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion.html'];
 const SCOPE=self.registration.scope,allowed=new Set(FILES.map(x=>new URL(x,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'}))))));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')self.skipWaiting()});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('latinkuest-')&&key!==VERSION)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||!req.url.startsWith(SCOPE)||new URL(req.url).origin!==new URL(SCOPE).origin)return;
 const url=new URL(req.url);if(req.mode==='navigate'){url.search='';url.hash='';}if(!allowed.has(url.href))return;
-event.respondWith((async()=>{const cache=await caches.open(VERSION);const hit=await cache.match(url.href);if(hit)return hit;try{const response=await fetch(req);if(response.ok)await cache.put(url.href,response.clone());return response}catch{return new Response('LatinKuest necesita una primera visita con conexión.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})}})())});
+event.respondWith((async()=>{const cache=await caches.open(VERSION);const hit=await cache.match(url.href);if(req.mode!=='navigate'&&hit)return hit;try{const response=await fetch(req,{cache:'no-cache'});if(!response.ok&&hit)return hit;if(response.ok)await cache.put(url.href,response.clone());return response}catch{if(hit)return hit;return new Response('LatinKuest necesita una primera visita con conexión.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})}})())});
