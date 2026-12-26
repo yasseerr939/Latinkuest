@@ -10,3 +10,4 @@ https://latinkuest.pages.dev/guias/analizar-verbos/
 https://latinkuest.pages.dev/guias/traduccion-paso-a-paso/
 https://latinkuest.pages.dev/guias/
 https://latinkuest.pages.dev/ejercicios/
+https://latinkuest.pages.dev/guias/transferir-progreso/
