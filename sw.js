@@ -1,7 +1,7 @@
-const VERSION='latinkuest-4.0.3';
-const FILES=['./','./index.html','./style-academy.css?v=403','./data.js?v=403','./app-academy.js?v=403','./expansion.js?v=403','./academy.js?v=403','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion.html'];
+const VERSION='latinkuest-4.0.4';
+const FILES=['./','./index.html','./style-academy.css?v=404','./data.js?v=404','./app-academy.js?v=404','./expansion.js?v=404','./academy.js?v=404','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion.html'];
 const SCOPE=self.registration.scope,allowed=new Set(FILES.map(x=>new URL(x,SCOPE).href));
-self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'}))))));
+self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')self.skipWaiting()});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('latinkuest-')&&key!==VERSION)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||!req.url.startsWith(SCOPE)||new URL(req.url).origin!==new URL(SCOPE).origin)return;
