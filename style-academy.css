@@ -86,3 +86,40 @@ body[data-pattern="paper"] :is(.card,.panel,.tile,.topbar,.site-header,.bottom-n
 body[data-pattern="paper"] :is(.hero,.home-continue),body[data-pattern="tiles"] :is(.hero,.home-continue),body[data-pattern="night"] :is(.hero,.home-continue),body[data-pattern="lines"] :is(.hero,.home-continue),body[data-pattern="arches"] :is(.hero,.home-continue){background-image:var(--pattern-art);background-size:var(--pattern-size);background-color:color-mix(in srgb,var(--hero) 85%,var(--pattern-tint));}
 body[data-pattern="paper"] :is(button:not(.primary):not(.subtle),.secondary,select,input:not([type=checkbox]):not([type=radio]),.pill),body[data-pattern="tiles"] :is(button:not(.primary):not(.subtle),.secondary,select,input:not([type=checkbox]):not([type=radio]),.pill),body[data-pattern="night"] :is(button:not(.primary):not(.subtle),.secondary,select,input:not([type=checkbox]):not([type=radio]),.pill),body[data-pattern="lines"] :is(button:not(.primary):not(.subtle),.secondary,select,input:not([type=checkbox]):not([type=radio]),.pill),body[data-pattern="arches"] :is(button:not(.primary):not(.subtle),.secondary,select,input:not([type=checkbox]):not([type=radio]),.pill){background-color:color-mix(in srgb,var(--paper) 92%,var(--pattern-tint));}
 }
+
+#print-sheet .print-heading{padding:0 0 8px;margin-bottom:12px}#print-sheet .print-heading strong{font-size:12px;font-weight:600}#print-sheet .exercise-block{margin:10px 0}
+.codex-noun-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.codex-noun-grid .print-block{margin:0}.print-options{font-size:.92em}
+@media(max-width:600px){.codex-noun-grid{grid-template-columns:1fr}}
+
+/* Kuest: impresión económica A4 */
+@media print{
+ @page{size:A4;margin:12mm 13mm}
+ html,body{background:#fff!important;color:#111!important;background-image:none!important;min-height:0!important}
+ body:before,body:after{display:none!important}
+ #print-sheet{background:#fff!important;color:#111!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important;font:10.5pt/1.35 Arial,sans-serif!important}
+ #print-sheet *{color:#111!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+ #print-sheet h1{font-size:17pt!important;line-height:1.15!important;margin:0 0 5pt!important}
+ #print-sheet h2{font-size:13pt!important;line-height:1.2!important;margin:8pt 0 4pt!important;break-after:avoid}
+ #print-sheet h3,#print-sheet h4{font-size:10.5pt!important;line-height:1.2!important;margin:6pt 0 3pt!important;break-after:avoid}
+ #print-sheet p{margin:3pt 0 5pt!important;orphans:2;widows:2}
+ #print-sheet table{width:100%!important;border-collapse:collapse!important;margin:4pt 0 7pt!important;break-inside:auto;font-size:10pt!important}
+ #print-sheet thead{display:table-header-group}
+ #print-sheet tr{break-inside:avoid}
+ #print-sheet th,#print-sheet td{border:0!important;border-bottom:.5pt solid #aaa!important;padding:2.5pt 4pt!important;vertical-align:top;overflow-wrap:normal!important}
+ #print-sheet th{border-bottom:.75pt solid #555!important;text-align:left}
+ #print-sheet li{break-inside:avoid;margin:4pt 0!important}
+ #print-sheet hr{border:0;border-bottom:.5pt solid #aaa;margin:5pt 0}
+}
+
+@media print{
+ #print-sheet .print-heading{padding:0 0 4pt!important;margin:0 0 6pt!important;border-bottom:.5pt solid #777}
+ #print-sheet .print-heading strong{font-size:9pt}
+ #print-sheet .print-block{margin:5pt 0;break-inside:avoid}
+ #print-sheet .writing-line{height:15pt;border-bottom:.5pt solid #888}
+ #print-sheet .codex-noun-grid{display:block;columns:2;column-gap:12pt}
+ #print-sheet .codex-noun-grid .print-block{display:inline-block;width:100%;margin:0 0 4pt}
+ #print-sheet .codex-noun-grid table{font-size:9.5pt!important}
+ #print-sheet .print-options{font-size:9.5pt}
+}
+
+.codex-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.codex-reference-grid section{min-width:0;border-bottom:1px solid var(--line);padding-bottom:10px}.codex-reference-grid h3{margin:8px 0}.codex-reference-grid .tablewrap{margin:8px 0}.codex-reference-grid table{width:100%}@media(max-width:680px){.codex-reference-grid{grid-template-columns:1fr}}
