@@ -1,5 +1,5 @@
-const VERSION='latinkuest-4.0.10';
-const FILES=['./','./index.html','./style-academy.css?v=405','./data.js?v=407','./app-academy.js?v=409','./expansion.js?v=404','./academy.js?v=406','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion','./declinaciones/','./verbos/','./sintaxis/','./vocabulario/','./lecturas/','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/'];
+const VERSION='latinkuest-4.0.11';
+const FILES=['./','./index.html','./style-academy.css?v=405','./data.js?v=407','./app-academy.js?v=410','./expansion.js?v=404','./academy.js?v=406','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion','./declinaciones/','./verbos/','./sintaxis/','./vocabulario/','./lecturas/','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=1'];
 const SCOPE=self.registration.scope,allowed=new Set(FILES.map(x=>new URL(x,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')self.skipWaiting()});
