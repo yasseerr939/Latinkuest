@@ -21,8 +21,50 @@ function vocabularyList(){
 }
 function particleTables(){return '<div class="card stack"><h3>Preposiciones y régimen</h3><div class="tablewrap"><table><thead><tr><th>Preposición</th><th>Caso</th><th>Sentido</th><th>Ejemplo</th></tr></thead><tbody>'+PARTICLES.map(x=>'<tr>'+x.map(s=>'<td>'+esc(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'+FUNCTION_RULES.map(x=>'<div class="card stack"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><div class="example"><strong class="latin">'+esc(x[2])+'</strong><p>'+esc(x[3])+'</p></div></div>').join('')}
 function printableTable(head,rows){return '<table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+
+// Paradigmas del Codex independientes del vocabulario de los ejercicios.
+// Orden: nominativo, vocativo, acusativo, genitivo, dativo, ablativo.
+const CODEX_NOUNS=[
+ ['1ª · masculino/femenino','a a am ae ae a','ae ae as arum is is'],
+ ['2ª · masculino en -us','us e um i o o','i i os orum is is'],
+ ['2ª · masculino en -er','~ ~ um i o o','i i os orum is is','Nominativo y vocativo en -er; la base de los demás casos se obtiene del genitivo.'],
+ ['2ª · neutro','um um um i o o','a a a orum is is'],
+ ['3ª · tema consonántico, masculino/femenino','~ ~ em is i e','es es es um ibus ibus'],
+ ['3ª · tema consonántico, neutro','~ ~ ~ is i e','a a a um ibus ibus'],
+ ['3ª · tema en i, masculino/femenino','~ ~ em/im is i e/i','es es es/is ium ibus ibus','Las variantes -im y -i del singular corresponden a ciertos nombres.'],
+ ['3ª · tema en i, neutro','~ ~ ~ is i i','ia ia ia ium ibus ibus'],
+ ['4ª · masculino/femenino','us us um us ui u','us us us uum ibus ibus'],
+ ['4ª · neutro','u u u us u u','ua ua ua uum ibus ibus'],
+ ['5ª · masculino/femenino','es es em ei ei e','es es es erum ebus ebus']
+];
+const CODEX_CONJ=['1ª','2ª','3ª','3ª mixta','4ª'];
+const CODEX_END=s=>s==='~'?'Variable':s.split('/').map(x=>'-'+x).join(' / ');
+const CODEX_NOUN_NOTE='Vocales largas sin marcar. Variable = forma determinada por el tema; en neutro, nominativo, vocativo y acusativo coinciden. El vocativo singular en -ius puede acabar en -i. Hay excepciones léxicas.';
+function codexNounRows(i){let n=CODEX_NOUNS[i],s=n[1].split(' '),p=n[2].split(' ');return CASES.map((c,j)=>[c,CODEX_END(s[j]),CODEX_END(p[j])]);}
+const CODEX_VERB_DATA=[
+ ['Presente de indicativo (activa)','o as at amus atis ant','eo es et emus etis ent','o is it imus itis unt','io is it imus itis iunt','io is it imus itis iunt'],
+ ['Imperfecto de indicativo (activa)','abam abas abat abamus abatis abant','ebam ebas ebat ebamus ebatis ebant','ebam ebas ebat ebamus ebatis ebant','iebam iebas iebat iebamus iebatis iebant','iebam iebas iebat iebamus iebatis iebant'],
+ ['Futuro de indicativo (activa)','abo abis abit abimus abitis abunt','ebo ebis ebit ebimus ebitis ebunt','am es et emus etis ent','iam ies iet iemus ietis ient','iam ies iet iemus ietis ient'],
+ ['Perfecto de indicativo (activa)','i isti it imus istis erunt/ere'],
+ ['Pluscuamperfecto de indicativo (activa)','eram eras erat eramus eratis erant'],
+ ['Futuro perfecto de indicativo (activa)','ero eris erit erimus eritis erint'],
+ ['Presente de subjuntivo (activa)','em es et emus etis ent','eam eas eat eamus eatis eant','am as at amus atis ant','iam ias iat iamus iatis iant','iam ias iat iamus iatis iant'],
+ ['Imperfecto de subjuntivo (activa)','arem ares aret aremus aretis arent','erem eres eret eremus eretis erent','erem eres eret eremus eretis erent','erem eres eret eremus eretis erent','irem ires iret iremus iretis irent'],
+ ['Perfecto de subjuntivo (activa)','erim eris erit erimus eritis erint'],
+ ['Pluscuamperfecto de subjuntivo (activa)','issem isses isset issemus issetis issent'],
+ ['Presente de indicativo (pasiva)','or aris/are atur amur amini antur','eor eris/ere etur emur emini entur','or eris/ere itur imur imini untur','ior eris/ere itur imur imini iuntur','ior iris/ire itur imur imini iuntur'],
+ ['Imperfecto de indicativo (pasiva)','abar abaris/abare abatur abamur abamini abantur','ebar ebaris/ebare ebatur ebamur ebamini ebantur','ebar ebaris/ebare ebatur ebamur ebamini ebantur','iebar iebaris/iebare iebatur iebamur iebamini iebantur','iebar iebaris/iebare iebatur iebamur iebamini iebantur'],
+ ['Futuro de indicativo (pasiva)','abor aberis/abere abitur abimur abimini abuntur','ebor eberis/ebere ebitur ebimur ebimini ebuntur','ar eris/ere etur emur emini entur','iar ieris/iere ietur iemur iemini ientur','iar ieris/iere ietur iemur iemini ientur'],
+ ['Presente de subjuntivo (pasiva)','er eris/ere etur emur emini entur','ear earis/eare eatur eamur eamini eantur','ar aris/are atur amur amini antur','iar iaris/iare iatur iamur iamini iantur','iar iaris/iare iatur iamur iamini iantur'],
+ ['Imperfecto de subjuntivo (pasiva)','arer areris/arere aretur aremur aremini arentur','erer ereris/erere eretur eremur eremini erentur','erer ereris/erere eretur eremur eremini erentur','erer ereris/erere eretur eremur eremini erentur','irer ireris/irere iretur iremur iremini irentur']
+];
+const CODEX_VERB_NOTE='Las terminaciones incluyen la vocal temática y la marca temporal. Los tiempos activos de perfecto se añaden a la raíz del perfecto; los demás, a la raíz de presente sin vocal temática. El perfecto pasivo, pluscuamperfecto pasivo y futuro perfecto pasivo son compuestos (participio de perfecto + auxiliar); los verbos irregulares requieren sus propias formas y se estudian en las lecciones.';
+function codexVerbRows(i,t){let data=CODEX_VERB_DATA[t],e=(data[i+1]||data[1]).split(' ');return PERSONS.map((p,j)=>[p,CODEX_END(e[j])]);}
+function codexVerbComparisonRows(t){return PERSONS.map((p,j)=>[p,...CODEX_CONJ.map((_,i)=>codexVerbRows(i,t)[j][1])]);}
+function codexVerbTable(t){return printableTable(['Persona',...CODEX_CONJ],codexVerbComparisonRows(t));}
+function codexParticleReference(){return printableTable(['Preposición','Caso','Sentido'],PARTICLES.map(x=>x.slice(0,3)))+FUNCTION_RULES.map(x=>'<section class="print-block"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></section>').join('');}
 function printCodex(){
- return '<h2>Declinaciones</h2>'+NOUNS.map(n=>'<section class="print-block"><h3>'+esc(n.lemma)+' · '+esc(n.gender)+' · '+esc(n.gloss)+'</h3>'+printableTable(['Caso','Singular','Plural'],CASES.map((c,i)=>[c,n.sg[i],n.pl[i]]))+'</section>').join('')+'<h2>Conjugaciones</h2>'+VERBS.map(v=>'<section class="print-verb"><h3>'+esc(v.lemma)+'</h3>'+Object.entries(v.forms).map(([time,forms])=>'<h4>'+esc(time)+'</h4>'+printableTable(['Persona','Forma'],PERSONS.map((p,i)=>[p,forms[i]]))).join('')+'</section>').join('')+'<h2>Preposiciones, pronombres y partículas</h2>'+printableTable(['Preposición','Caso','Sentido','Ejemplo'],PARTICLES)+FUNCTION_RULES.map(x=>'<section class="print-block"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p>'+esc(x[2])+' — '+esc(x[3])+'</p></section>').join('')+'<h2>Sintaxis y reglas</h2>'+lessons.filter(l=>l.domain==='Sintaxis').map(l=>'<section class="print-block"><h3>'+esc(l.title)+'</h3><p>'+esc(l.rule)+'</p><p>'+esc(l.example)+' — '+esc(l.translation)+'</p></section>').join('');
+ return '<h2>Declinaciones</h2><p>'+esc(CODEX_NOUN_NOTE)+'</p>'+CODEX_NOUNS.map((n,i)=>'<section class="print-block"><h3>'+esc(n[0])+'</h3>'+printableTable(['Caso','Singular','Plural'],codexNounRows(i))+(n[3]?'<p>'+esc(n[3])+'</p>':'')+'</section>').join('')+'<h2>Conjugaciones</h2><p>'+esc(CODEX_VERB_NOTE)+'</p>'+CODEX_VERB_DATA.map((v,i)=>'<section class="print-block"><h3>'+esc(v[0])+'</h3>'+codexVerbTable(i)+'</section>').join('')+'<h2>Preposiciones, pronombres y partículas</h2>'+codexParticleReference()+'<h2>Sintaxis y reglas</h2>'+lessons.filter(l=>l.domain==='Sintaxis').map(l=>'<section class="print-block"><h3>'+esc(l.title)+'</h3><p>'+esc(l.rule)+'</p></section>').join('');
 }
 function printQuestion(q,i){
  let prompt='<strong>'+(i+1)+'. '+esc(q.prompt)+'</strong>';
