@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
- <url><loc>https://latinkuest.pages.dev/</loc></url>
- <url><loc>https://latinkuest.pages.dev/informacion.html</loc></url>
+  <url><loc>https://latinkuest.pages.dev/</loc></url>
+  <url><loc>https://latinkuest.pages.dev/declinaciones/</loc></url>
+  <url><loc>https://latinkuest.pages.dev/verbos/</loc></url>
+  <url><loc>https://latinkuest.pages.dev/sintaxis/</loc></url>
+  <url><loc>https://latinkuest.pages.dev/vocabulario/</loc></url>
+  <url><loc>https://latinkuest.pages.dev/lecturas/</loc></url>
+  <url><loc>https://latinkuest.pages.dev/informacion.html</loc></url>
 </urlset>

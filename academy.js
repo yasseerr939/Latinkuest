@@ -74,12 +74,12 @@ function printCodex(){
  return printCodexPart==='all'?Object.values(parts).map(fn=>fn()).join(''):(parts[printCodexPart]||parts.nouns)();
 }
 function printQuestion(q,i){
- let prompt='<strong>'+(i+1)+'. '+esc(q.prompt)+'</strong>';
+ let prompt='<strong>'+(i+1)+'. '+esc(challengePrompt(q))+'</strong>';
  if(q.context)prompt+='<p class="latin">'+esc(q.context)+'</p>';
  if(printSolutions)return '<section class="print-block">'+prompt+'<p><b>'+esc(formatAnswer(q))+'</b> — '+esc(q.explain)+'</p></section>';
  if(q.kind==='table')prompt+=printableTable(q.headers,q.rows);
  if(q.kind==='assign')prompt+='<p>'+q.labels.map(esc).join(' · ')+'</p>';
- if(q.kind==='choice'||q.kind==='word')prompt+='<p class="print-options">'+(q.options||[]).map(esc).join(' · ')+'</p>';
+ if(q.kind==='choice'||q.kind==='word')prompt+='<p class="print-options">'+shuffle(challengeOptions(q)||[]).map(esc).join(' · ')+'</p>';
  if(q.kind==='build')prompt+='<p>'+shuffle(q.options).map(esc).join(' · ')+'</p>';
  if(q.kind==='forge')prompt+='<p>Raíz: '+esc(q.stem)+'-</p>';
  const lines=q.domain==='Traducción'||q.kind==='assign'||q.kind==='build'?2:1;
@@ -87,7 +87,7 @@ function printQuestion(q,i){
 }
 function makeWorksheet(kind){
  const map={sentences:[...PRACTICE.translation,...PRACTICE.syntax].filter(q=>q.context||q.domain==='Traducción'),decl:PRACTICE.decl,verb:PRACTICE.verb,particles:lessons.filter(l=>l.ch===ch).flatMap(l=>l.qs),mixed:Object.values(PRACTICE).flat().filter(q=>q.domain!=='Lectura')};
- return shuffle(map[kind]||map.sentences).slice(0,printCount);
+ return shuffle((map[kind]||map.sentences).filter(q=>!directCognate(q))).slice(0,printCount);
 }
 function openWorksheet(kind,reading){
  printKind=kind;printSolutions=false;printSet=null;if(Number.isInteger(reading))printReading=reading;go('scriptorium',true);

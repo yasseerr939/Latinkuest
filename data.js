@@ -140,3 +140,31 @@ const PLACEMENT=[
 {...lessons[0].qs[0],lesson:'l0'},{...lessons[0].qs[2],lesson:'l0'},{...lessons[1].qs[0],lesson:'l1'},{...lessons[1].qs[4],lesson:'l1'},{...lessons[2].qs[1],lesson:'l2'},{...lessons[0].qs[1],lesson:'l0'},
 {...vocabQ(35),lesson:'l11'},{...lessons[11].qs[3],lesson:'l11'},{...lessons[12].qs[0],lesson:'l12'},{...lessons[15].qs[1],lesson:'l15'},{...lessons[18].qs[2],lesson:'l18'},{...lessons[26].qs[0],lesson:'l26'},
 {...lessons[25].qs[2],lesson:'l25'},{...lessons[30].qs[2],lesson:'l30'},{...lessons[32].qs[0],lesson:'l32'},{...lessons[36].qs[0],lesson:'l36'},{...vocabQ(87),lesson:'l36'},{...lessons[37].qs[3],lesson:'l37'}];
+
+// Presentation-level audit: do not show a requested inflected form as part of its own prompt.
+function challengePrompt(q){
+ const normAnswers=(q.answers||[]).map(norm);
+ const noun=q.prompt?.match(/^Forma el (.+) de (.+)\.$/);
+ if(noun){const n=NOUNS.find(x=>x.lemma===noun[2]);if(n){const genders={"m.":"masculino","f.":"femenino","n.":"neutro","m./f.":"masculino o femenino"};const full=q.kind==='forge'?n.stem+q.answers[0]:q.answers[0]; const forbidden=new Set([...normAnswers,norm(full)]); const hints=n.lemma.split(', ').filter(x=>!forbidden.has(norm(x))); if(!hints.length){const other=n.sg.find(x=>!forbidden.has(norm(x)))||n.pl.find(x=>!forbidden.has(norm(x)));if(other)hints.push(other);} const safeGloss=forbidden.has(norm(n.gloss))?({'rosa':'flor de rosal','poeta':'autor de versos','cónsul':'magistrado romano'}[n.gloss]||'sustantivo del modelo indicado'):n.gloss; return 'Escribe el '+noun[1]+' del sustantivo «'+safeGloss+'» ('+n.decl+'ª declinación, '+(genders[n.gender]||n.gender)+').'+(hints.length?' Forma de referencia: '+hints.join(', ')+'.':'')+(q.kind==='forge'?' Selecciona la terminación.':'');}}
+ const vparts=q.prompt?.split(' · ');
+ if(vparts?.length===3){const v=VERBS.find(x=>x.lemma===vparts[0]);if(v){const listed=v.lemma.split(', ').filter(x=>!normAnswers.includes(norm(x)));return 'Conjuga «'+v.gloss+'» ('+listed.join(', ')+') · '+vparts[1]+' · '+vparts[2]+'.';}}
+ if(q.prompt==='Completa: in ___ habitat (villa, villae).')return 'Completa con la forma de «casa de campo» (1ª declinación): in ___ habitat.';
+ return q.prompt;
+}
+function directCognate(q){
+ if(q.domain!=='Vocabulario'||q.kind!=='choice')return false;
+ let m=q.prompt.match(/^¿Qué significa (.+)\?$/);if(!m)return false;
+ const lemma=norm(m[1].split(',')[0].trim());
+ return q.answers.some(a=>norm(a).split(/\s*\/\s*/).some(x=>x===lemma));
+}
+// Prefer alternatives from the same semantic family, rather than unrelated words.
+function challengeOptions(q){
+ if(q.domain!=='Vocabulario'||q.kind!=='choice')return q.options;
+ const m=q.prompt.match(/^¿Qué significa (.+)\?$/);if(!m||typeof EXPANDED_VOCAB==='undefined')return q.options;
+ const entry=EXPANDED_VOCAB.find(x=>norm(x.entry)===norm(m[1]));
+ if(!entry)return q.options;
+ const answer=norm(q.answers[0]),parts=answer.split(/\s*\/\s*/);
+ const group=EXPANDED_VOCAB.filter(x=>x.group===entry.group&&norm(x.entry)!==norm(entry.entry)).map(x=>x.es);
+ const near=uniq(group).filter(x=>!norm(x).split(/\s*\/\s*/).some(a=>parts.includes(a)));
+ return near.length>=3?[q.answers[0],...shuffle(near).slice(0,3)]:q.options;
+}
