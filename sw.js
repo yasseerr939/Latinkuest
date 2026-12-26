@@ -1,5 +1,5 @@
-const VERSION='latinkuest-4.0.2';
-const FILES=['./','./index.html','./style-academy.css?v=402','./data.js?v=402','./app-academy.js?v=402','./expansion.js?v=402','./academy.js?v=402','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion.html'];
+const VERSION='latinkuest-4.0.3';
+const FILES=['./','./index.html','./style-academy.css?v=403','./data.js?v=403','./app-academy.js?v=403','./expansion.js?v=403','./academy.js?v=403','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion.html'];
 const SCOPE=self.registration.scope,allowed=new Set(FILES.map(x=>new URL(x,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'}))))));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')self.skipWaiting()});
