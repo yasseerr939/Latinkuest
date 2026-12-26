@@ -6,18 +6,23 @@ const $=id=>document.getElementById(id),modules=COURSE,key=document.body.dataset
 const bank=modules.flatMap((m,mi)=>m.questions.map((q,qi)=>({id:mi+"-"+qi,mi,q}))), ids=new Set(bank.map(x=>x.id));
 let state={items:{},lastExam:null}, storageOK=true, session=[],pos=0,score=0,exam=false,recall=false,records=[],locked=false,ordered=[];
 try{const old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.items&&typeof old.items==="object")state={items:old.items,lastExam:old.lastExam||null};}catch{storageOK=false;}
-const due=x=>state.items[x.id]&&state.items[x.id].due<=Date.now();
+const due=x=>Number.isFinite(state.items[x.id]?.due)&&state.items[x.id].due<=Date.now();
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}$("storage").textContent=storageOK?"Guardado en este navegador. Puedes descargar una copia y trasladarla a otro dispositivo.":"No se puede guardar en este navegador. Descarga una copia antes de salir.";}
 function el(tag,txt){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e;}
 function btn(label,fn,cls){let b=el("button",label);b.type="button";if(cls)b.className=cls;b.addEventListener("click",fn);return b;}
 function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 const size=()=>Number($("sessionSize").value)||5;
+const weak=x=>state.items[x.id]&&state.items[x.id].streak===0, consolidated=x=>(state.items[x.id]?.streak||0)>=3;
+function skillItems(){let k=$("skillFilter").value;return bank.filter(x=>k==="weak"?weak(x):k==="write"?x.q[5]?.kind==="write":k==="order"?x.q[5]?.kind==="order":!state.items[x.id]);}
+function skillStatus(){const list=skillItems();$("skillCount").textContent=list.length+" actividades disponibles";$("skillStart").disabled=!list.length;}
 function priority(a){return shuffle(a).sort((a,b)=>{const rank=x=>due(x)?0:!state.items[x.id]?1:2;return rank(a)-rank(b);});}
 function recommend(){let d=bank.filter(due);if(d.length)return {list:priority(d),text:"Tienes "+d.length+" repasos pendientes. Empieza por ellos."};for(let i=0;i<modules.length;i++){let b=bank.filter(x=>x.mi===i&&!state.items[x.id]);if(b.length)return {list:priority(b),text:"Siguiente tema: "+modules[i].title+". "+b.length+" actividades todavía sin practicar."};}return{list:priority(bank),text:"Has practicado todas las actividades. Puedes consolidar con una sesión variada."};}
 function update(){
 const correct=bank.filter(x=>state.items[x.id]?.streak>0).length, reviewed=bank.filter(x=>state.items[x.id]).length, pending=bank.filter(due).length;
 $("summary").textContent=reviewed+" de "+bank.length+" actividades practicadas · "+correct+" con último acierto · "+pending+" por repasar.";
 $("meter").max=bank.length;$("meter").value=reviewed;
+$("mastery").textContent=bank.filter(consolidated).length+" consolidadas (3 o más aciertos espaciados) · "+bank.filter(weak).length+" por reforzar · "+(bank.length-reviewed)+" sin practicar.";
+skillStatus();
 $("examResult").textContent=state.lastExam?"Última evaluación: "+state.lastExam.score+"/"+state.lastExam.total+".":"Todavía no has hecho la evaluación.";
 $("recommended").textContent=recommend().text;
 modules.forEach((m,mi)=>{let b=bank.filter(x=>x.mi===mi),n=b.filter(x=>state.items[x.id]).length,c=b.filter(x=>state.items[x.id]?.streak>0).length;$("module"+mi).textContent=n+"/"+b.length+" practicadas · "+c+" con último acierto";let bar=$("bar"+mi);bar.max=b.length;bar.value=n;});
@@ -66,6 +71,7 @@ if(exam){state.lastExam={score,total:session.length};update();}
 $("sessionLabel").textContent=exam?"Evaluación final":"Sesión terminada";$("sessionMeter").value=session.length;$("question").textContent=score+" de "+session.length+" respuestas correctas";$("kind").textContent=recall?"La valoración de recuerdo activo incluye tu autoevaluación.":"";
 $("options").replaceChildren();$("feedback").textContent="Sesión completa. Puedes continuar cuando quieras; el repaso queda guardado.";
 $("next").hidden=true;$("skip").hidden=true;const detail=el("details"),sum=el("summary","Ver corrección de la sesión");detail.append(sum);
+const breakdown=el("div");breakdown.className="session-breakdown";breakdown.append(el("h3","Resultado por tema"));for(const mi of new Set(records.map(r=>r.item.mi))){let rs=records.filter(r=>r.item.mi===mi);breakdown.append(el("p",modules[mi].title+": "+rs.filter(r=>r.ok).length+"/"+rs.length+" aciertos"));}$("options").append(breakdown);
 for(const r of records){let p=el("p",(r.ok?"Correcto: ":"Revisar: ")+r.item.q[0]+" — "+r.item.q[1]+". "+r.item.q[4]);p.dir="auto";detail.append(p);}if(score<session.length)detail.open=true;
 $("options").append(detail,btn("Volver al itinerario",close,"secondary"));if(records.some(r=>!r.ok))$("options").append(btn("Repetir solo errores",()=>start(records.filter(r=>!r.ok).map(r=>r.item))));
 $("question").focus();
@@ -76,6 +82,8 @@ $("skip").addEventListener("click",()=>answer("No respondida"));$("closePractice
 document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>start(priority(bank.filter(x=>x.mi===Number(b.dataset.module))).slice(0,size()),$("sessionMode").value)));
 $("startRecommended").addEventListener("click",()=>start(recommend().list.slice(0,size()),$("sessionMode").value));$("mixed").addEventListener("click",()=>start(priority(bank).slice(0,size()),$("sessionMode").value));
 $("review").addEventListener("click",()=>start(priority(bank.filter(due)).slice(0,size()),$("sessionMode").value));
+$("skillFilter").addEventListener("change",skillStatus);
+$("skillStart").addEventListener("click",()=>start(priority(skillItems()).slice(0,size()),$("sessionMode").value));
 $("exam").addEventListener("click",()=>start(shuffle(modules.flatMap((m,i)=>shuffle(bank.filter(x=>x.mi===i)).slice(0,2))),"exam"));
 $("print").addEventListener("click",()=>window.print());
 $("exportCourse").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({format:"kuest-course-progress-v1",key,state},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=el("a");link.href=url;link.download="kuest-curso-progreso.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);});
