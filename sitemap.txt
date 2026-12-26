@@ -5,3 +5,7 @@ https://latinkuest.pages.dev/sintaxis/
 https://latinkuest.pages.dev/vocabulario/
 https://latinkuest.pages.dev/lecturas/
 https://latinkuest.pages.dev/informacion.html
+https://latinkuest.pages.dev/guias/casos-en-contexto/
+https://latinkuest.pages.dev/guias/analizar-verbos/
+https://latinkuest.pages.dev/guias/traduccion-paso-a-paso/
+https://latinkuest.pages.dev/guias/
