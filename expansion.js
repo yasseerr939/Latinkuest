@@ -1114,3 +1114,67 @@ const GRAMMAR_TRANSLATIONS=[
  T('Traduce al latín: ¿Qué lees?',['quid legis','legis quid'],'Quid es interrogativo neutro en acusativo.')
 ];
 PRACTICE.translation.push(...GRAMMAR_TRANSLATIONS);
+
+
+// Active recall of short, high-frequency words. Each row teaches one contextual use;
+// reverse exercises accept equivalent Latin forms when they fit the same sentence.
+const PARTICLE_MEMORY_ROWS=[
+ ['prepositions','ad','hacia','___ urbem ambulo.','Camino hacia la ciudad.',['desde','sin','entre'],'Ad rige acusativo y marca dirección.'],
+ ['prepositions','in','en','Liber ___ arca est.','El libro está en el arca.',['hacia','desde','sin'],'In + ablativo (arca) indica ubicación.'],
+ ['prepositions','in','hacia el interior de','___ hortum intro.','Entro en el jardín.',['fuera de','desde dentro de','junto a'],'In + acusativo (hortum) indica entrada o dirección.'],
+ ['prepositions','cum','con','___ amico ambulo.','Camino con un amigo.',['sin','contra','entre'],'Cum + ablativo expresa compañía.'],
+ ['prepositions','sine','sin','___ mora venio.','Vengo sin demora.',['con','a causa de','después de'],'Sine rige ablativo.'],
+ ['prepositions','ex','de dentro de','___ arca librum sumo.','Saco un libro del interior del arca.',['hacia','entre','junto a'],'Ex rige ablativo y expresa procedencia desde el interior. Ante vocal se usa ex.'],
+ ['prepositions','ab','desde','___ urbe venio.','Vengo desde la ciudad.',['hacia','contra','entre'],'Ab + ablativo indica separación o procedencia. Ante vocal se usa ab.',['ab','ex','de']],
+ ['prepositions','de','sobre (acerca de)','___ libro disputamus.','Debatimos acerca del libro.',['sin','antes de','a través de'],'De + ablativo puede introducir el tema de una conversación.'],
+ ['prepositions','per','a través de','___ silvam ambulo.','Camino a través del bosque.',['fuera de','sin','después de'],'Per rige acusativo y expresa trayecto.'],
+ ['prepositions','inter','entre','___ arbores sedeo.','Me siento entre los árboles.',['detrás de','sin','a causa de'],'Inter rige acusativo.'],
+ ['prepositions','ante','antes de','___ cenam lego.','Leo antes de la cena.',['después de','junto a','sin'],'Ante + acusativo indica anterioridad temporal o espacial.'],
+ ['prepositions','post','después de','___ cenam scribo.','Escribo después de la cena.',['antes de','entre','a través de'],'Post + acusativo indica posterioridad temporal o espacial.'],
+ ['prepositions','apud','en casa de','___ amicum sum.','Estoy en casa de un amigo.',['contra','sin','a causa de'],'Apud rige acusativo y puede significar «en casa de».'],
+ ['prepositions','propter','a causa de','___ pluviam maneo.','Me quedo a causa de la lluvia.',['sin','antes de','a través de'],'Propter + acusativo expresa causa.',['propter','ob']],
+ ['prepositions','trans','al otro lado de','___ flumen villa est.','La casa está al otro lado del río.',['entre','debajo de','delante de'],'Trans + acusativo indica el otro lado.',['trans','ultra']],
+ ['prepositions','sub','debajo de','___ arbore sedeo.','Me siento debajo de un árbol.',['encima de','lejos de','a través de'],'Sub + ablativo indica posición; con acusativo puede indicar dirección.'],
+ ['conjunctions','et','y','Legit ___ scribit.','Lee y escribe.',['pero','o','porque'],'Et une elementos mediante coordinación copulativa.',['et','ac','atque']],
+ ['conjunctions','sed','pero','Legit, ___ non scribit.','Lee, pero no escribe.',['y','porque','si'],'Sed introduce oposición. Autem también contrasta, pero suele ocupar la segunda posición.',['sed','at','verum']],
+ ['conjunctions','aut','o','Lege ___ scribe.','Lee o escribe.',['y','porque','si'],'Aut expresa una alternativa; vel también puede significar «o».',['aut','vel']],
+ ['conjunctions','quia','porque','Maneo ___ pluit.','Me quedo porque llueve.',['aunque','mientras','para que'],'Quia introduce causa. Quod y quoniam pueden tener este mismo valor.',['quia','quod','quoniam']],
+ ['conjunctions','quod','porque','Disco ___ scire volo.','Aprendo porque quiero saber.',['aunque','si','mientras'],'Aquí quod es una conjunción causal; también puede ser relativo neutro en otros contextos.',['quod','quia','quoniam']],
+ ['conjunctions','ut','para que','Magister docet ___ discipuli discant.','El maestro enseña para que los alumnos aprendan.',['porque','aunque','mientras'],'Ut + subjuntivo (discant) expresa aquí finalidad.'],
+ ['conjunctions','ne','para que no','Tacemus ___ discipulum impediamus.','Callamos para no molestar al alumno.',['porque','aunque','si'],'Ne introduce una finalidad negativa con subjuntivo.'],
+ ['conjunctions','si','si','___ venis, manebo.','Si vienes, me quedaré.',['aunque','porque','o'],'Si introduce una condición.'],
+ ['conjunctions','dum','mientras','___ legis, scribo.','Mientras lees, escribo.',['para que','porque','si'],'Dum introduce simultaneidad temporal.'],
+ ['conjunctions','neque','ni / y no','Non legit ___ scribit.','No lee ni escribe.',['pero','porque','si'],'Neque o nec coordinan negando.',['neque','nec']],
+ ['pronouns','quis','quién','___ venit?','¿Quién viene?',['qué','dónde','cuándo'],'Quis es interrogativo de persona.'],
+ ['pronouns','quid','qué','___ legis?','¿Qué lees?',['quién','dónde','por qué'],'Quid es interrogativo neutro; aquí funciona como complemento directo.'],
+ ['pronouns','quod','que (relativo neutro)','Verbum ___ scribis intellego.','Entiendo la palabra que escribes.',['porque','si','quién'],'Quod es aquí el relativo neutro singular, referido a verbum y en acusativo.'],
+ ['pronouns','qui','que (relativo masculino)','Puer ___ legit studet.','El niño que lee estudia.',['qué','porque','dónde'],'Qui concuerda con puer en masculino singular; aquí es nominativo, sujeto de legit.'],
+ ['pronouns','quae','que (relativo femenino)','Puella ___ legit studet.','La niña que lee estudia.',['por qué','si','cuándo'],'Quae concuerda con puella en femenino singular y es sujeto de legit.'],
+ ['pronouns','ubi','dónde','___ habitas?','¿Dónde vives?',['adónde','de dónde','cuándo'],'Ubi pregunta por ubicación. También puede tener valor temporal en otros contextos.'],
+ ['pronouns','quo','adónde','___ is?','¿Adónde vas?',['dónde','de dónde','quién'],'Quo pregunta por el destino.'],
+ ['pronouns','unde','de dónde','___ venis?','¿De dónde vienes?',['adónde','dónde','cuándo'],'Unde pregunta por el origen.'],
+ ['pronouns','cur','por qué','___ rides?','¿Por qué ríes?',['qué','cómo','cuándo'],'Cur pregunta por el motivo. Quare también es posible.',['cur','quare','quamobrem']],
+ ['pronouns','quando','cuándo','___ venis?','¿Cuándo vienes?',['cómo','quién','adónde'],'Quando pregunta por el tiempo.'],
+ ['pronouns','quomodo','cómo','___ hoc facis?','¿Cómo haces esto?',['cuándo','dónde','por qué'],'Quomodo pregunta por el modo.',['quomodo','quemadmodum']],
+ ['adverbs','non','no','___ lego.','No leo.',['ya','siempre','a menudo'],'Non niega el verbo.'],
+ ['adverbs','semper','siempre','___ lego.','Siempre leo.',['nunca','mañana','ayer'],'Semper es un adverbio de frecuencia que expresa continuidad.'],
+ ['adverbs','numquam','nunca','___ mentior.','Nunca miento.',['siempre','a menudo','hoy'],'Numquam niega toda ocasión.',['numquam','nunquam']],
+ ['adverbs','saepe','a menudo','___ scribo.','Escribo a menudo.',['nunca','mañana','siempre'],'Saepe indica frecuencia.'],
+ ['adverbs','hodie','hoy','___ lego.','Hoy leo.',['ayer','mañana','nunca'],'Hodie indica el día presente.'],
+ ['adverbs','cras','mañana','___ scribam.','Mañana escribiré.',['ayer','hoy','nunca'],'Cras indica el día siguiente.'],
+ ['adverbs','heri','ayer','___ scripsi.','Ayer escribí.',['mañana','hoy','siempre'],'Heri indica el día anterior.']
+];
+const PARTICLE_MEMORY=PARTICLE_MEMORY_ROWS.flatMap(([group,lat,es,blank,tr,wrong,explain,accepted])=>{
+ const context=blank.replace('___',blank.startsWith('___')?lat[0].toUpperCase()+lat.slice(1):lat);
+ const groupHint={prepositions:'Recuerda el caso que rige la preposición y la relación que expresa.',conjunctions:'Recuerda qué relación une las dos acciones o ideas.',pronouns:'Distingue si pregunta por algo o si remite a un antecedente.',adverbs:'Recuerda qué circunstancia expresa la palabra.'}[group];
+ return [
+  {...M('Sintaxis','¿Qué significa «'+lat+'» en esta frase?',es,wrong,explain,context),hint:groupHint,particleGroup:group,particleMode:'meaning',particleWord:lat},
+  {...input('Sintaxis','Completa en latín: «'+tr+'»',accepted||[lat],explain,groupHint,blank),particleGroup:group,particleMode:'recall',particleWord:lat}
+ ];
+});
+const PARTICLE_GRAMMAR=lessons.filter(l=>l.ch===ch).flatMap(l=>l.qs);
+// New lesson appended after the existing lessons to preserve their identifiers.
+addGrammar('Memoriza las palabras esenciales','Quid legis? Lego et scribo.','¿Qué lees? Leo y escribo.','Quid pregunta por una cosa; et une elementos. Las preposiciones, conjunciones, interrogativos y adverbios se aprenden mejor en contexto, reconociéndolos y recordándolos sin opciones.',[
+ ...['quid','et','cum','sed','in','quia','ubi','non'].map((lat,i)=>PARTICLE_MEMORY.find(q=>q.particleWord===lat&&q.particleMode===(i%2?'recall':'meaning'))),
+]);
+PRACTICE.particles=[...PARTICLE_MEMORY,...PARTICLE_GRAMMAR];

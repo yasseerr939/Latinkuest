@@ -29,3 +29,27 @@ console.log('PASS expansion: vocab, classic filters, workbook, matching solution
 assert(evalx('PRACTICE.voc.every(q=>new Set(q.options).size===4&&q.options.includes(q.answers[0]))'));
 assert(el('app').innerHTML);evalx('go("explore",true)');assert(el('app').innerHTML.includes('/guias/'));
 console.log('PASS vocabularies and guide navigation');
+
+
+// Regression: the first lesson tests Latin rather than geography. Old review
+// records keep historical stats but are never served again.
+assert(evalx('lessons[0].qs.every(q=>!retiredQuestion(q))'));
+assert(evalx('lessons[0].qs[0].context==="Liber in arca est."'));
+assert(evalx('correct(lessons[0].qs[0],"En")&&!correct(lessons[0].qs[0],"Hacia")'));
+evalx('state.items["retired-test"]={q:M("Lectura","¿Dónde está Roma?","En Italia",["En Gallia"],"Roma in Italia est.","Roma in Italia est."),next:0,attempts:1,correct:1,step:0,lastCorrect:false}');
+assert(evalx('!due().some(x=>retiredQuestion(x.q))&&state.items["retired-test"].attempts===1'));
+assert(evalx('PARTICLE_MEMORY.length===88&&new Set(PARTICLE_MEMORY.map(key)).size===88'));
+for(const focus of ['meaning','recall','prepositions','conjunctions','pronouns','adverbs','grammar']){
+ const questions=evalx('practicePool("particles",'+JSON.stringify(focus)+')');
+ assert(questions.length>0,focus);
+ if(focus==='meaning'||focus==='recall')assert(questions.every(q=>q.particleMode===focus));
+ else if(focus!=='grammar')assert(questions.every(q=>q.particleGroup===focus));
+}
+assert(evalx('PARTICLE_MEMORY.filter(q=>q.particleMode==="recall").every(q=>q.kind==="input"&&q.context.includes("___")&&q.answers.length)'));
+assert(evalx('PARTICLE_MEMORY.filter(q=>q.particleMode==="meaning").every(q=>q.kind==="choice"&&q.options.length===4)'));
+assert(evalx('correct(PARTICLE_MEMORY.find(q=>q.particleWord==="et"&&q.particleMode==="recall"),"atque")'));
+assert(evalx('!correct(PARTICLE_MEMORY.find(q=>q.particleWord==="quid"&&q.particleMode==="recall"),"quis")'));
+evalx('go("home",true)');assert(el('app').innerHTML.includes('Memoriza preposiciones y conectores'));
+evalx('practiceSetup("particles")');assert(el('overlay').innerHTML.includes('Memorizar · completar sin opciones'));
+el('focus').value='recall';el('amount').value='Todo';evalx('startCustom("particles")');assert(evalx('run.qs.length===44'));play();
+console.log('PASS particles: 88 new contextual recall/recognition exercises, filters, accepted synonyms, retired question, and complete recall session.');

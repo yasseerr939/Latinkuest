@@ -1,5 +1,5 @@
-const VERSION='latinkuest-4.0.13';
-const FILES=['./','./index.html','./style-academy.css?v=405','./data.js?v=407','./app-academy.js?v=412','./expansion.js?v=404','./academy.js?v=406','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion','./declinaciones/','./verbos/','./sintaxis/','./vocabulario/','./lecturas/','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=3'];
+const VERSION='latinkuest-4.0.14';
+const FILES=['./','./index.html','./style-academy.css?v=405','./data.js?v=408','./app-academy.js?v=413','./expansion.js?v=405','./academy.js?v=407','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion','./declinaciones/','./verbos/','./sintaxis/','./vocabulario/','./lecturas/','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=3'];
 const SCOPE=self.registration.scope,allowed=new Set(FILES.map(x=>new URL(x,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')self.skipWaiting()});
@@ -7,3 +7,4 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||!req.url.startsWith(SCOPE)||new URL(req.url).origin!==new URL(SCOPE).origin)return;
 const url=new URL(req.url);if(req.mode==='navigate'){url.search='';url.hash='';}if(!allowed.has(url.href)&&!(req.mode==='navigate'&&url.pathname.startsWith('/guias/')))return;
 event.respondWith((async()=>{const cache=await caches.open(VERSION);const hit=await cache.match(url.href);if(req.mode!=='navigate'&&hit)return hit;try{const response=await fetch(req,{cache:'no-cache'});if(response.status>=500&&hit)return hit;if(response.ok)await cache.put(url.href,response.clone());return response}catch{if(hit)return hit;return new Response('LatinKuest necesita una primera visita con conexión.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})}})())});
+
