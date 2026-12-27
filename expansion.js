@@ -1084,9 +1084,9 @@ addGrammar('Preposiciones de ablativo','Cum amico ambulo.','Camino con un amigo.
 addGrammar('In y sub: lugar o dirección','In urbe manet; in urbem it.','Permanece en la ciudad; va a la ciudad.','In y sub suelen regir acusativo en movimiento hacia un lugar y ablativo en posición estática.',[
  M('Sintaxis','In urbe manet: ¿qué caso tiene urbe?','Ablativo',['Acusativo','Dativo'],'Se expresa ubicación.'),M('Sintaxis','In urbem it: ¿qué caso tiene urbem?','Acusativo',['Ablativo','Genitivo'],'Se expresa dirección.'),M('Sintaxis','Sub arbore sedet: ¿qué caso tiene arbore?','Ablativo',['Dativo','Acusativo'],'Lugar donde se sienta.'),input('Sintaxis','Completa: in ___ it (urbs, urbis).','urbem','Acusativo singular de dirección.'),input('Sintaxis','Completa: in ___ habitat (villa, villae).','villa','Ablativo singular de ubicación.')]);
 addGrammar('Qui, quae, quod','Puella quae legit studet.','La niña que lee estudia.',FUNCTION_RULES[0][1],[
- M('Sintaxis','¿Qué caso tiene quae?','Nominativo',['Acusativo','Genitivo'],'Sujeto de legit.','Puella quae legit studet.'),M('Sintaxis','¿Qué caso tiene quem?','Acusativo',['Nominativo','Dativo'],'CD de legis.','Librum quem legis video.'),M('Sintaxis','¿Qué antecedente tiene quod?','verbum',['liber','puella'],'Verbum es neutro singular.','Verbum quod scribis intellego.'),input('Sintaxis','Completa el relativo: libri ___ legimus.','quos','Acusativo masculino plural.'),input('Sintaxis','Completa: puella, ___ librum do.','cui','Dativo singular.')]);
+ M('Sintaxis','¿Qué caso tiene quae?','Nominativo',['Acusativo','Genitivo'],'Sujeto de legit.','Puella quae legit studet.'),M('Sintaxis','¿Qué caso tiene quem?','Acusativo',['Nominativo','Dativo'],'CD de legis.','Librum quem legis video.'),M('Sintaxis','¿Qué antecedente tiene quod?','verbum',['liber','puella'],'Verbum es neutro singular.','Verbum quod scribis intellego.'),input('Sintaxis','Completa el relativo: libri ___ legimus (los libros que leemos).','quos','Acusativo masculino plural.'),input('Sintaxis','Completa: puella, ___ librum do.','cui','Dativo singular.')]);
 addGrammar('Quis, quid y quod','Quid quaeris?','¿Qué buscas?',FUNCTION_RULES[1][1]+' '+FUNCTION_RULES[2][1],[
- M('Sintaxis','Quis venit? ¿Qué pregunta quis?','Quién',['Qué','Dónde'],'Interrogativo de persona.'),M('Sintaxis','Quid legis? ¿Qué función tiene quid?','CD',['CI','CC de lugar'],'Es lo que se lee.'),M('Sintaxis','Disco quod scire volo. ¿Qué valor tiene quod?','Causal',['Relativo','Interrogativo'],'Porque quiero saber.'),input('Sintaxis','Escribe el interrogativo neutro singular de cosa.','quid','Quid significa qué.')]);
+ M('Sintaxis','Quis venit? ¿Qué pregunta quis?','Quién',['Qué','Dónde'],'Interrogativo de persona.'),M('Sintaxis','Quid legis? ¿Qué función tiene quid?','CD',['CI','CC de lugar'],'Es lo que se lee.'),M('Sintaxis','Disco quod tempus habeo. ¿Qué valor tiene quod?','Causal',['Relativo','Interrogativo'],'Estudio porque tengo tiempo; quod introduce una causa.'),input('Sintaxis','Escribe el interrogativo neutro singular de cosa.','quid','Quid significa qué.')]);
 addGrammar('Et, sed, autem y otras conjunciones','Legit et scribit, sed non audit.','Lee y escribe, pero no escucha.',FUNCTION_RULES[3][1],[
  M('Sintaxis','¿Qué expresa et?','Adición',['Causa','Oposición'],'Une elementos.'),M('Sintaxis','¿Qué expresa sed?','Oposición',['Finalidad','Adición'],'Sed = pero.'),M('Sintaxis','¿Qué expresa neque?','Coordinación negativa',['Interrogación','Causa'],'Neque = y no / ni.'),M('Sintaxis','¿Qué expresa aut?','Alternativa',['Causa','Tiempo'],'Aut = o.'),M('Sintaxis','¿Qué expresa igitur?','Conclusión',['Oposición','Condición'],'Igitur = por tanto.')]);
 addGrammar('Ut, ne, cum, si y dum','Legit ut discat.','Lee para aprender.',FUNCTION_RULES[4][1],[
@@ -1178,3 +1178,23 @@ addGrammar('Memoriza las palabras esenciales','Quid legis? Lego et scribo.','¿Q
  ...['quid','et','cum','sed','in','quia','ubi','non'].map((lat,i)=>PARTICLE_MEMORY.find(q=>q.particleWord===lat&&q.particleMode===(i%2?'recall':'meaning'))),
 ]);
 PRACTICE.particles=[...PARTICLE_MEMORY,...PARTICLE_GRAMMAR];
+
+// Contextual retrieval exercises: separate grammar from translation.
+const KU_AUDIT_LATIN=[
+ [3,'Puellae librum legunt. ¿Qué forma verbal indica que el sujeto es plural?','legunt',['legit','lego','legimus'],'La terminación -nt del verbo señala tercera persona plural.'],
+ [5,'Magister discipulo librum dat. ¿Qué función desempeña discipulo?','Complemento indirecto',['Sujeto','Complemento directo','Complemento agente'],'Discipulo es dativo; librum es acusativo.'],
+ [6,'Cum amicis ambulamus. ¿Qué caso tiene amicis aquí?','Ablativo plural',['Dativo plural','Acusativo plural','Genitivo plural'],'Cum de compañía rige ablativo.'],
+ [11,'Puella parvam rosam videt. ¿Con qué concuerda parvam?','rosam',['puella','videt','No concuerda con un sustantivo'],'Ambas formas están en femenino acusativo singular.'],
+ [17,'Quid legitis? ¿Qué persona y número tiene legitis?','2.ª plural',['1.ª plural','3.ª plural','2.ª singular'],'La terminación -tis marca segunda persona plural.'],
+ [20,'Heri epistulam scripsi. ¿Qué tiempo expresa scripsi?','Perfecto de indicativo',['Presente de indicativo','Imperfecto de indicativo','Futuro de indicativo'],'Scripsi presenta una acción pasada acabada.'],
+ [22,'Liber a magistro legitur. ¿Quién realiza la acción?','magistro',['liber','legitur','No se expresa'],'A magistro es el complemento agente.'],
+ [29,'Librum quem legis video. ¿Qué función cumple quem dentro de la relativa?','CD de legis',['Sujeto de legis','CI de video','Atributo'],'Quem es acusativo, objeto de legis.'],
+ [30,'Scimus discipulos laborare. ¿De qué verbo depende el infinitivo?','scimus',['discipulos','laborare','No depende de un verbo'],'Scimus introduce la proposición de infinitivo.'],
+ [33,'Tam fessus est ut dormiat. ¿Qué valor tiene ut?','Consecutivo',['Final','Temporal','Causal'],'Tam…ut introduce una consecuencia.'],
+ [38,'Rogo ubi habites. ¿Por qué habites está en subjuntivo?','Interrogativa indirecta',['Oración relativa explicativa','Imperativo','Presente histórico'],'La interrogativa indirecta depende de rogo.'],
+ [43,'Ambulat ad portam. ¿Qué caso debe tener portam?','Acusativo',['Ablativo','Dativo','Genitivo'],'Ad rige acusativo.'],
+ [45,'Sub arbore sedet. ¿Qué expresa sub con ablativo aquí?','Situación',['Dirección hacia un lugar','Compañía','Origen'],'La posición estática exige ablativo.'],
+ [47,'Id quod scribis lego. ¿Qué valor tiene quod?','Relativo',['Causal','Interrogativo','Condicional'],'El relativo remite a id.'],
+ [49,'Discipulus legit ne erret. ¿Qué expresa ne?','Finalidad negativa',['Consecuencia','Causa','Tiempo'],'Lee para no equivocarse.']
+];
+for(const [i,p,a,w,e] of KU_AUDIT_LATIN){const q=M('Sintaxis',p,a,w,e);lessons[i].qs.push(q);PRACTICE.syntax.push(q);}
