@@ -13,8 +13,8 @@
   const isArabic=s=>/^[\s\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]+$/u.test(s);
   function language(n,s){if(isArabic(s)){n.lang='ar';n.dir='rtl'}else {n.removeAttribute('lang');n.dir='auto'}return n}
   function persist(){try{localStorage.setItem(key,JSON.stringify(record))}catch{storageOK=false}$('ks-storage').textContent=storageOK?'Avance guardado en este navegador; no modifica tus XP ni monedas.':'El navegador no permite guardar el avance. Esta sesión sigue disponible mientras permanezcas aquí.'}
-  function overview(){const n=d.qs.filter((_,i)=>record[i]===true).length;$('ks-mastered').textContent=n+' de '+d.qs.length+' acertados en el último intento';$('ks-mastery').max=d.qs.length;$('ks-mastery').value=n;$('ks-review').disabled=!d.qs.some((_,i)=>record[i]===false);persist()}
-  function start(nextLevel,review=false){level=nextLevel;mode=review?'review':'level';queue=review?d.qs.map((_,i)=>i).filter(i=>record[i]===false):d.qs.map((_,i)=>i).filter(i=>Math.floor((i%12)/4)===level);idx=0;selected=null;locked=false;results=[];draw()}
+  function overview(){const n=d.qs.filter((_,i)=>record[i]===true).length;$('ks-mastered').textContent=n+' / '+d.qs.length;$('ks-mastery').max=d.qs.length;$('ks-mastery').value=n;$('ks-review').disabled=!d.qs.some((_,i)=>record[i]===false);persist()}
+  function start(nextLevel,review=false){level=nextLevel;mode=review?'review':'level';queue=review?d.qs.map((_,i)=>i).filter(i=>record[i]===false):d.qs.map((_,i)=>i).filter(i=>d.levels[i]===level);idx=0;selected=null;locked=false;results=[];draw()}
   function draw(){
     for(const b of $('ks-levels').querySelectorAll('button'))b.setAttribute('aria-pressed',String(mode==='level'&&Number(b.dataset.level)===level));
     $('ks-session').hidden=idx>=queue.length;$('ks-summary').hidden=idx<queue.length;
@@ -32,7 +32,7 @@
     $('ks-feedback-title').textContent=correct?'Respuesta correcta':'Respuesta para repasar: '+q[3];$('ks-explanation').textContent=q[6];$('ks-reference').href=q[7];$('ks-feedback').hidden=false;$('ks-check').hidden=true;$('ks-progress').value=idx+1;$('ks-next').hidden=false;$('ks-next').textContent=idx+1===queue.length?'Ver resultado':'Siguiente';$('ks-feedback').focus({preventScroll:true})}
   function next(){if(!locked)return;idx++;selected=null;locked=false;draw();(idx>=queue.length?$('ks-summary'): $('ks-question')).focus()}
   function summary(){const n=results.filter(x=>x.correct).length;$('ks-score').textContent=n+' / '+results.length;$('ks-result-text').textContent=n===results.length?'Has acertado todas. Puedes pasar a otro nivel o repasar más adelante.':'Ya sabes en qué conceptos centrarte. Repasa las respuestas incorrectas sin límite de tiempo.';$('ks-again').textContent=mode==='review'?'Volver al nivel':'Repetir nivel';$('ks-weak').disabled=!d.qs.some((_,i)=>record[i]===false)}
-  $('ks-levels').addEventListener('click',e=>{const b=e.target.closest('button[data-level]');if(!b)return;const next=Number(b.dataset.level);if(mode!=='level'||next!==level)start(next)});
+  $('ks-levels').addEventListener('click',e=>{const b=e.target.closest('button[data-level]');if(!b)return;const next=Number(b.dataset.level);if(mode!=='level'||next!==level){start(next);$('ks-question').focus({preventScroll:true})}});
   $('ks-check').addEventListener('click',check);$('ks-next').addEventListener('click',next);$('ks-review').addEventListener('click',()=>start(level,true));$('ks-weak').addEventListener('click',()=>start(level,true));$('ks-again').addEventListener('click',()=>start(level));
   let category='Todos';
   function resources(){const query=normalize($('ks-search').value.trim());let count=0;for(const a of $('ks-resources').children){const c=a.dataset.category;const show=(category==='Todos'||category===c)&&normalize(a.textContent).includes(query);a.hidden=!show;count+=Number(show)}$('ks-found').textContent=count===0?'Sin resultados. Prueba otra palabra o categoría.':count+' recursos disponibles'}
@@ -41,3 +41,4 @@
   $('ks-reset').addEventListener('click',()=>{if(confirm('¿Borrar solo el avance de este taller? Tu progreso principal no cambiará.')){record={};overview();start(level)}});
   overview();start(0);resources();
 })();
+

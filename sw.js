@@ -1,5 +1,5 @@
-const VERSION='latinkuest-4.0.23';
-const FILES=['./','./kuest-polish.css?v=2','./estudio/','./estudio/data.js?v=2','./estudio/app.js?v=2','./palabra-del-dia/','./palabra-del-dia/daily.js?v=1','./grammar-lab.css?v=1','./grammar-terms.js?v=1','./grammar-lab.js?v=1','./index.html','./style-academy.css?v=407','./data.js?v=410','./app-academy.js?v=418','./expansion.js?v=406','./academy.js?v=407','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion','./declinaciones/','./verbos/','./sintaxis/','./vocabulario/','./lecturas/','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=4'];
+const VERSION='latinkuest-4.0.24';
+const FILES=['./','./kuest-polish.css?v=3','./estudio/','./estudio/data.js?v=3','./estudio/app.js?v=3','./palabra-del-dia/','./palabra-del-dia/daily.js?v=1','./grammar-lab.css?v=1','./grammar-terms.js?v=1','./grammar-lab.js?v=1','./index.html','./style-academy.css?v=407','./data.js?v=410','./app-academy.js?v=418','./expansion.js?v=406','./academy.js?v=407','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion','./declinaciones/','./verbos/','./sintaxis/','./vocabulario/','./lecturas/','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=4'];
 const SCOPE=self.registration.scope,allowed=new Set(FILES.map(x=>new URL(x,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')self.skipWaiting()});
@@ -7,5 +7,6 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||!req.url.startsWith(SCOPE)||new URL(req.url).origin!==new URL(SCOPE).origin)return;
 const url=new URL(req.url);if(req.mode==='navigate'){url.search='';url.hash='';}if(!allowed.has(url.href)&&!(req.mode==='navigate'&&url.pathname.startsWith('/guias/')))return;
 event.respondWith((async()=>{const cache=await caches.open(VERSION);const hit=await cache.match(url.href);if(req.mode!=='navigate'&&hit)return hit;try{const response=await fetch(req,{cache:'no-cache'});if(response.status>=500&&hit)return hit;if(response.ok)await cache.put(url.href,response.clone());return response}catch{if(hit)return hit;return new Response('LatinKuest necesita una primera visita con conexión.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})}})())});
+
 
 
