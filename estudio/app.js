@@ -14,16 +14,16 @@
   function language(n,s){if(isArabic(s)){n.lang='ar';n.dir='rtl'}else {n.removeAttribute('lang');n.dir='auto'}return n}
   function persist(){try{localStorage.setItem(key,JSON.stringify(record))}catch{storageOK=false}$('ks-storage').textContent=storageOK?'Avance guardado en este navegador; no modifica tus XP ni monedas.':'El navegador no permite guardar el avance. Esta sesión sigue disponible mientras permanezcas aquí.'}
   function overview(){const n=d.qs.filter((_,i)=>record[i]===true).length;$('ks-mastered').textContent=n+' de '+d.qs.length+' acertados en el último intento';$('ks-mastery').max=d.qs.length;$('ks-mastery').value=n;$('ks-review').disabled=!d.qs.some((_,i)=>record[i]===false);persist()}
-  function start(nextLevel,review=false){level=nextLevel;mode=review?'review':'level';queue=review?d.qs.map((_,i)=>i).filter(i=>record[i]===false):d.qs.map((_,i)=>i).filter(i=>Math.floor(i/4)===level);idx=0;selected=null;locked=false;results=[];draw()}
+  function start(nextLevel,review=false){level=nextLevel;mode=review?'review':'level';queue=review?d.qs.map((_,i)=>i).filter(i=>record[i]===false):d.qs.map((_,i)=>i).filter(i=>Math.floor((i%12)/4)===level);idx=0;selected=null;locked=false;results=[];draw()}
   function draw(){
     for(const b of $('ks-levels').querySelectorAll('button'))b.setAttribute('aria-pressed',String(mode==='level'&&Number(b.dataset.level)===level));
     $('ks-session').hidden=idx>=queue.length;$('ks-summary').hidden=idx<queue.length;
     if(idx>=queue.length){summary();return}
-    const q=d.qs[queue[idx]],qid=queue[idx];
+    const q=d.qs[queue[idx]];
     $('ks-count').textContent=(idx+1)+' / '+queue.length+' · '+(mode==='review'?'Repaso':levels[level]);
     $('ks-skill').textContent=q[0];$('ks-progress').max=queue.length;$('ks-progress').value=idx;
     $('ks-question').textContent=q[1];language($('ks-context'),q[2]).textContent=q[2];
-    $('ks-options').replaceChildren();const order=[0,1,2].map(n=>(n+qid)%3);
+    $('ks-options').replaceChildren();const order=[0,1,2];for(let j=order.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}
     for(const [i,x] of order.entries()){const b=el('button','ks-option');b.type='button';b.dataset.option=x;b.setAttribute('aria-pressed','false');const letter=el('span','ks-letter',String.fromCharCode(65+i));letter.setAttribute('aria-hidden','true');b.append(letter,language(el('span','',q[x+3]),q[x+3]));b.addEventListener('click',()=>choose(x));$('ks-options').append(b)}
     $('ks-feedback').hidden=true;$('ks-check').hidden=false;$('ks-check').disabled=true;$('ks-next').hidden=true;
   }

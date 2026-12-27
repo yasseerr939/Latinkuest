@@ -1,14 +1,20 @@
 /* Kuest · shared interface, scoped to preserve purchased themes and game layouts. */
 :root{--ku-brand:#753b42;--ku-light:#f6ebed}
 body{--ku-paper:var(--paper,var(--bg-main,#fff));--ku-text:var(--ink,var(--text-main,#25312e));--ku-muted:var(--muted,var(--text-muted,#566660));--ku-line:var(--line,var(--border-mid,#d9e1d8));--ku-soft:var(--soft,var(--surface-soft,var(--ku-light)));--ku-accent:var(--accent-ink,var(--accentText,var(--ui-brand,var(--accent,var(--ku-brand)))));--ku-cta:var(--hero,var(--ku-brand));--ku-on:var(--on,#fff)}
-/* Daily card is a normal in-flow component, never an inherited sidebar. */
-#kd-home{position:static!important;height:auto!important;min-height:0!important;flex-direction:row;align-items:center!important;gap:14px!important;width:100%!important;max-width:1120px!important;margin:12px auto 8px!important;padding:14px 18px!important;border:1px solid var(--ku-line)!important;border-radius:16px!important;background:var(--ku-paper)!important;color:var(--ku-text)!important;box-shadow:none!important;text-align:start!important}
-#kd-home[hidden]{display:none!important}
-#kd-home .kd-home-label{font-size:.75rem!important;text-transform:none!important;letter-spacing:0!important;color:var(--ku-accent)!important}
-#kd-home-word{font-family:inherit!important;font-size:clamp(1.05rem,2vw,1.35rem)!important;margin:2px 0!important}
-#kd-home-meaning{font-size:.85rem!important;color:var(--ku-muted)!important;opacity:1!important;line-height:1.45}
-#kd-home a{background:var(--ku-cta)!important;color:var(--ku-on)!important;border:0!important;padding:10px 14px!important;border-radius:10px!important;white-space:nowrap;min-height:44px;display:inline-flex!important;align-items:center;justify-content:center;text-decoration:none!important}
-body:not(.ku-study) #kd-home:not(#screen-home #kd-home){width:calc(100% - 32px)!important}
+/* Compact, legible daily feature: aligned with the rest of the homepage. */
+body #kd-home{position:static!important;height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:14px!important;width:calc(100% - 32px)!important;max-width:1070px!important;margin:12px auto 4px!important;padding:14px 18px!important;box-sizing:border-box;border:1px solid var(--ku-line)!important;border-radius:18px!important;background:var(--ku-paper)!important;color:var(--ku-text)!important;box-shadow:none!important;text-align:left!important}
+body #screen-home #kd-home{width:100%!important}
+body #kd-home[hidden]{display:none!important}
+#kd-home .kd-home-text{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;text-align:left;gap:3px}
+#kd-home .kd-home-label{display:block;font-size:.75rem!important;text-transform:none!important;font-weight:800;letter-spacing:0!important;color:var(--ku-accent)!important}
+body #kd-home-word{display:block;max-width:100%;font-family:Georgia,serif!important;font-size:clamp(1.3rem,2.4vw,1.9rem)!important;font-weight:750;color:var(--ku-accent)!important;margin:0!important;line-height:1.28;text-align:left!important;overflow-wrap:anywhere}
+body #kd-home-word[lang=ar]{font-family:Tahoma,Arial,sans-serif!important;font-size:clamp(1.7rem,3vw,2.35rem)!important;line-height:1.55;justify-self:start}
+body #kd-home-meaning{display:block;max-width:100%;font-size:.875rem!important;color:var(--ku-muted)!important;opacity:1!important;line-height:1.45;text-align:left!important;overflow-wrap:anywhere}
+body #kd-home a{background:var(--ku-brand)!important;color:#fff!important;border:0!important;padding:10px 14px!important;border-radius:12px!important;white-space:nowrap;min-height:44px;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;text-decoration:none!important;font-size:.86rem!important;font-weight:750;align-self:center!important}
+body #kd-home a:hover{filter:brightness(.92)}
+body #kd-home a:focus-visible{outline:2px solid var(--ku-accent);outline-offset:3px}
+@media(max-width:530px){body #kd-home{width:calc(100% - 24px)!important;padding:13px 14px!important;gap:10px!important;margin:10px auto 0!important}body #kd-home a{padding:9px 10px!important;font-size:.8rem!important}body #kd-home-word{font-size:1.3rem!important}body #kd-home-word[lang=ar]{font-size:1.75rem!important}}
+@media(max-width:340px){body #kd-home{grid-template-columns:1fr}body #kd-home a{justify-self:start}}
 /* Compact level controls leave room for the lesson itself. */
 .ku-level{background:var(--ku-paper);color:var(--ku-text);border:1px solid var(--ku-line);padding:16px 18px;border-radius:16px;margin:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .ku-level h2{font-size:1.15rem;line-height:1.3;margin:0 0 4px;letter-spacing:-.02em}
@@ -37,7 +43,7 @@ body:not(.ku-study) #kd-home:not(#screen-home #kd-home){width:calc(100% - 32px)!
 .ku-footer .ku-siblings a,.ku-footer .ku-foot-bottom a{color:var(--ku-muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .ku-footer :focus-visible,.ku-study-link:focus-visible,.ku-level :focus-visible{outline:2px solid var(--ku-accent);outline-offset:3px}
 @media(max-width:850px){.ku-footer .ku-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.ku-level{grid-template-columns:1fr}}
-@media(max-width:530px){#kd-home{gap:9px!important;padding:12px!important}#kd-home a{white-space:normal!important;text-align:center;padding:9px 11px!important;align-self:center!important;font-size:.8rem!important}#kd-home-meaning{font-size:.8rem!important}.ku-level{padding:14px;gap:10px}.ku-level-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ku-level-options button{padding:8px 4px;font-size:.8rem}.ku-study-link{padding:14px;gap:10px}.ku-study-link small{font-size:.8rem}.ku-study-link .ku-link-action{font-size:.8rem}.ku-footer{padding:22px 18px 85px!important}.ku-footer .ku-foot-grid{gap:20px 13px}.ku-footer .ku-foot-intro{grid-column:1/-1}.ku-footer nav a{min-height:36px}.ku-footer .ku-foot-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:530px){.ku-level{padding:14px;gap:10px}.ku-level-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ku-level-options button{padding:8px 4px;font-size:.8rem}.ku-study-link{padding:14px;gap:10px}.ku-study-link small{font-size:.8rem}.ku-study-link .ku-link-action{font-size:.8rem}.ku-footer{padding:22px 18px 85px!important}.ku-footer .ku-foot-grid{gap:20px 13px}.ku-footer .ku-foot-intro{grid-column:1/-1}.ku-footer nav a{min-height:36px}.ku-footer .ku-foot-bottom{align-items:flex-start;flex-direction:column}}
 @media print{.ku-footer,.ku-study-link,.ku-level,#kd-home{display:none!important}}
 /* Learning center: independent responsive page, no fonts or frameworks to download. */
 .ku-study{--ku-paper:#fff;--ku-text:#202d2a;--ku-muted:#51605b;--ku-line:#dce4df;--ku-soft:var(--ku-light);--ku-accent:var(--ku-brand);--ku-cta:var(--ku-brand);--ku-on:#fff;margin:0;background:#f7f8f6;color:var(--ku-text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -113,3 +119,5 @@ body:not(.ku-study) #kd-home:not(#screen-home #kd-home){width:calc(100% - 32px)!
 @media print{.ku-study .ks-top,.ku-study .ks-pills,.ku-study .ks-actions{display:none!important}.ku-study .ks-hero{color:black;background:white;border:1px solid #777}.ku-study .ks-hero p,.ku-study .ks-overview small{color:black}.ku-study .ks-panel{break-inside:avoid}}
 
 .ku-editorial-credit{font-size:.875rem;flex-basis:100%;margin-top:8px;line-height:1.55}.ku-editorial-credit a{text-underline-offset:3px}
+
+.ku-study .ks-option>span:last-child{min-width:0;overflow-wrap:anywhere}.ku-study .ks-context{white-space:pre-line}.ku-study .ks-pills button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ku-brand)}
