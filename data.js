@@ -130,7 +130,7 @@ lessons[11].qs.push(M('Sintaxis','Detective: corrige la concordancia de «rosa p
 lessons[16].qs.push(buildQ('Construye: «Las palabras son nuevas».',['verba','nova','sunt'],['novi','est','verbum'],'Verba y nova son neutros plurales; sunt concuerda con el sujeto.'));
 lessons[18].qs.push(M('Verbos','Detective: conserva «ayer» y expresa una acción en curso en el pasado.','scribit → scribebat',['scribit → scribet','scribit → scripserat'],'Scribebat es imperfecto de indicativo.','Heri Marcus epistulam scribit.'));
 lessons[26].qs.push(buildQ('Construye: «El esclavo lleva agua».',['servus','aquam','portat'],['servum','aqua','portant'],'Servus nominativo, aquam acusativo, portat singular.'));
-lessons[27].qs.push(buildQ('Construye: «El niño va al jardín».',['puer','in','hortum','it'],['horto','puerum','sunt'],'In + acusativo expresa dirección.'));
+lessons[27].qs.push(buildQ('Construye: «El niño va al jardín».',['puer','in','hortum','it'],['horto','puerum','sunt'],'In + acusativo expresa dirección: coloca in inmediatamente antes de hortum.'));
 lessons[28].qs.push(buildQ('Construye: «Yo leo este libro».',['ego','hunc','librum','lego'],['hic','liber','legunt'],'Hunc librum es acusativo masculino singular; ego lego concuerdan.'));
 lessons[31].qs.push(M('Sintaxis','Detective: corrige el participio para que concuerde con el sujeto plural.','legens → legentes',['pueri → puerum','tacent → tacet'],'Legentes es nominativo plural masculino.','Pueri legens tacent.'));
 // V3 · ampliación de competencias, sin renumerar las lecciones anteriores.

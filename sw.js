@@ -1,5 +1,5 @@
-const VERSION='latinkuest-4.0.14';
-const FILES=['./','./index.html','./style-academy.css?v=405','./data.js?v=408','./app-academy.js?v=413','./expansion.js?v=405','./academy.js?v=407','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion','./declinaciones/','./verbos/','./sintaxis/','./vocabulario/','./lecturas/','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=3'];
+const VERSION='latinkuest-4.0.15';
+const FILES=['./','./grammar-lab.css?v=1','./grammar-terms.js?v=1','./grammar-lab.js?v=1','./index.html','./style-academy.css?v=406','./data.js?v=409','./app-academy.js?v=414','./expansion.js?v=405','./academy.js?v=407','./brand.svg','./icon-maskable.svg','./manifest.webmanifest','./informacion','./declinaciones/','./verbos/','./sintaxis/','./vocabulario/','./lecturas/','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=3'];
 const SCOPE=self.registration.scope,allowed=new Set(FILES.map(x=>new URL(x,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')self.skipWaiting()});
