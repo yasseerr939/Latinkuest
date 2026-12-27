@@ -135,3 +135,16 @@ body #kd-home a:focus-visible{outline:2px solid var(--ku-accent);outline-offset:
 .ku-menu-study{display:flex;align-items:center;margin:6px 0 0;padding:11px 12px;border-top:1px solid var(--ku-line);font-weight:750;color:var(--ku-accent);text-decoration:none;font-size:.88rem;min-height:44px}
 
 body:not(.ku-study) #kd-home{max-width:1060px!important}
+
+/* Home course actions: real navigation links styled consistently as buttons. */
+.kuest-course-actions{display:flex;flex-flow:row wrap;align-items:stretch;gap:10px;margin-top:12px;width:100%;min-width:0}
+.kuest-course-actions a.kuest-course-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;max-width:100%;padding:11px 16px;border:1px solid var(--ku-line);border-radius:13px;font:inherit;font-size:.9rem;font-weight:750;line-height:1.35;text-decoration:none!important;text-align:left;white-space:normal;transition:background .15s,filter .15s,transform .15s}
+.kuest-course-actions a.kuest-course-button>span:first-child{min-width:0;overflow-wrap:anywhere}
+.kuest-course-actions a.kuest-course-button>span:last-child{flex:none}
+.kuest-course-actions a.kuest-course-primary{background:var(--ku-cta);border-color:var(--ku-cta);color:var(--ku-on)}
+.kuest-course-actions a.kuest-course-secondary{background:var(--ku-soft);border-color:var(--ku-line);color:var(--ku-text)}
+.kuest-course-actions a.kuest-course-button:hover{filter:brightness(.95);transform:translateY(-1px)}
+.kuest-course-actions a.kuest-course-button:active{transform:translateY(1px)}
+.kuest-course-actions a.kuest-course-button:focus-visible{outline:2px solid var(--ku-accent);outline-offset:3px}
+@media(max-width:600px){.kuest-course-actions{flex-direction:column;gap:8px}.kuest-course-actions a.kuest-course-button{width:100%}}
+@media(prefers-reduced-motion:reduce){.kuest-course-actions a.kuest-course-button{transition:none;transform:none}}
