@@ -130,3 +130,71 @@ body[data-pattern="paper"] :is(button:not(.primary):not(.subtle),.secondary,sele
 .home-featured-modules{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:1000px){.home-featured-modules{grid-template-columns:repeat(4,minmax(0,1fr))}.home-featured-modules .module h3{font-size:clamp(17px,1.8vw,21px);line-height:1.2;min-height:2.4em}.home-featured-modules .module p{line-height:1.45}}
 @media(max-width:480px){.home-featured-modules{grid-template-columns:1fr}}
+
+
+/* Focused learning flow: hide navigation only while studying, not on normal pages. */
+body.session-mode .site-header,
+body.session-mode .ku-footer,
+body.session-mode .site-footer,
+body.session-mode #kd-home{display:none!important}
+body.session-mode #app{max-width:760px;padding:24px 20px 36px}
+.focus-session{gap:18px;max-width:650px}
+.focus-session .sessiontop{grid-template-columns:44px minmax(0,1fr);gap:14px}
+.focus-session .sessiontop .iconbtn{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center}
+.session-progress{display:grid;gap:7px;min-width:0}
+.session-progress .row{gap:8px;align-items:baseline}
+.session-progress strong{font-size:.92em;line-height:1.3;overflow-wrap:anywhere}
+.session-progress small{font-variant-numeric:tabular-nums;white-space:nowrap}
+.focus-session .sessiontop .bar{height:7px}
+.focus-question{min-height:0;gap:16px;padding:clamp(18px,4vw,28px);box-shadow:none}
+.focus-question .question-domain,.session-result .question-domain{font-size:.82em;font-weight:700;color:var(--muted)}
+.focus-question h2{font-size:clamp(1.3em,3.8vw,1.65em);line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
+.focus-question h2:focus{outline:none}
+.morph-prompt{display:grid;gap:7px;min-width:0}
+.question-task{font-size:.85em;font-weight:650;color:var(--muted)}
+.focus-question .morph-prompt h2{font-size:clamp(1.9em,6vw,2.4em);line-height:1.15;color:var(--ink);font-weight:780}
+.morph-reference{font:500 1.07em/1.45 Georgia,serif;color:var(--muted);overflow-wrap:anywhere;margin:0}
+.morph-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.morph-field{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-width:0}
+.morph-field:only-child,.morph-field:nth-child(3){grid-column:1/-1}
+.morph-field span{font-size:.76em;line-height:1.2;color:var(--muted)}
+.morph-field strong{font-size:1em;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
+.focus-question .question-context{padding:12px 14px}
+.focus-question .entry{font-size:1.1em;min-height:54px;padding:12px 14px}
+.focus-question #answerFeedback:empty,.focus-question #hintbox[hidden]{display:none}
+.focus-question .questionfooter{display:flex;flex-wrap:nowrap;gap:8px;margin:0}
+.focus-question .questionfooter button{min-height:48px}
+.focus-question .questionfooter .primary{flex:1;min-width:0}
+.focus-question .options{gap:8px}
+.focus-question .option{padding:12px;min-height:48px}
+.focus-question .option.selected{padding:11px}
+.session-result{display:grid;gap:15px;box-shadow:none;padding:clamp(18px,4vw,30px)}
+.session-result h1{font-size:clamp(1.6em,5vw,2em);line-height:1.15}
+.result-score{display:grid;gap:6px}
+.result-score>strong{font-size:2.5em;line-height:1.1;font-variant-numeric:tabular-nums}
+.result-score>strong span{font-size:.62em;color:var(--muted)}
+.result-rewards{display:flex;gap:8px;flex-wrap:wrap;font-size:.88em;font-weight:650}
+.result-rewards>span{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.lesson-next{display:grid;gap:7px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
+.lesson-next>strong{font-size:1.15em;line-height:1.3}
+.lesson-next button{margin-top:6px}
+.session-result button,.lesson-preview button{min-height:46px}
+@media(max-width:480px){
+ body.session-mode #app{padding:15px 12px 24px}
+ .focus-session{gap:12px}
+ .focus-question{gap:12px;padding:16px}
+ .morph-field{padding:10px}
+ .focus-question .questionfooter .primary{padding:10px 12px}
+ .session-result{padding:18px}
+}
+@media(max-width:320px){.morph-fields{grid-template-columns:1fr}}
+/* Each practice category is one clear, full-width tap target. */
+.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.skill-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:74px;padding:15px 16px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:15px;color:var(--ink);box-shadow:none}
+.skill-link>span:first-child{min-width:0}
+.skill-link strong{display:block;font-size:1.04em;font-weight:750}
+.skill-link small{display:block;line-height:1.35;margin-top:3px;font-size:.86em}
+.skill-link .skill-arrow{font-size:1.6em;color:var(--accent);line-height:1;flex:none}
+.skill-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skill-link:hover{border-color:var(--accent)}
+@media(max-width:540px){.skill-grid{grid-template-columns:1fr;gap:8px}.skill-link{min-height:62px;padding:12px 14px}}
