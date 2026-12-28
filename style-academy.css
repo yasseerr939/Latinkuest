@@ -198,3 +198,82 @@ body.session-mode #app{max-width:760px;padding:24px 20px 36px}
 .skill-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .skill-link:hover{border-color:var(--accent)}
 @media(max-width:540px){.skill-grid{grid-template-columns:1fr;gap:8px}.skill-link{min-height:62px;padding:12px 14px}}
+
+/* Kuest shared navigation, compact collections and theme-aware surfaces */
+body.ku-ecosystem .topbar.ku-shell-ready{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;max-width:1180px;width:100%;margin-inline:auto;border:1px solid var(--line);border-radius:20px;padding:8px 12px;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #0000000a;height:auto}
+body.ku-ecosystem .topbar>.brand{min-width:0;grid-column:1;grid-row:1}
+body.ku-ecosystem .topbar>.brand img{width:42px;height:42px;object-fit:contain;flex:none}
+body.ku-ecosystem .topbar> :is(#deskNav,#nav,.mainnav){display:flex;align-items:center;justify-content:center;gap:4px;grid-column:2;grid-row:1;min-width:0;width:auto}
+body.ku-ecosystem .topbar> :is(#deskNav,#nav,.mainnav)>:is(a,button){min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 11px;border:0;border-radius:10px;font-size:13px;font-weight:750;color:var(--ink);background:transparent;white-space:nowrap;box-shadow:none}
+body.ku-ecosystem .topbar> :is(#deskNav,#nav,.mainnav)>:is(a,button)[aria-current=page]{background:var(--soft);color:var(--ink)}
+body.ku-ecosystem .topbar>.head-actions{grid-column:3/5;grid-row:1;justify-self:end}
+body.ku-ecosystem .topbar> :is(#stats,#headerstats){grid-column:3;grid-row:1;justify-self:end;margin:0;gap:4px;min-width:0}
+body.ku-ecosystem .topbar>details{grid-column:4;grid-row:1;justify-self:end}
+body.ku-ecosystem .topbar :is(.stat,.chip,.header-coins,.header-shop,summary){min-height:42px;border-radius:12px;box-shadow:none}
+body.ku-ecosystem .topbar :is(.stat,.chip,.header-coins){font-variant-numeric:tabular-nums}
+.ku-emblem-strip{display:flex;align-items:center;gap:7px;grid-column:1/-1;grid-row:2;min-width:0;width:100%;overflow-x:auto;border-top:1px solid var(--line);padding:4px 0 0;scrollbar-width:thin}
+.ku-emblem-strip[hidden]{display:none!important}
+.ku-emblem-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;color:var(--emblem-color);background:#fffaf0}
+.ku-emblem-icon svg{width:70%;height:70%;display:block}
+.ku-emblem-strip .ku-emblem-icon{width:28px;height:28px;border-radius:8px}
+.ku-emblem-strip:focus-visible,.ku-emblem-tab:focus-visible,.ku-emblem-action:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ku-page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.ku-page-heading h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:0 0 4px;color:var(--ink)}
+.ku-page-heading p{margin:0;color:var(--muted)}
+.ku-balance{padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:var(--paper);white-space:nowrap}
+.ku-collection-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.ku-collection-nav a,.ku-emblem-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 13px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:750;font-size:13px}
+.ku-collection-nav a[aria-current=page]{background:var(--soft);border-color:var(--ink)}
+.ku-emblem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.ku-emblem-card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--paper);color:var(--ink)}
+.ku-emblem-card .ku-emblem-icon{width:52px;height:52px;border-radius:13px}
+.ku-emblem-card h2{font-size:16px;margin:0 0 3px;line-height:1.25;color:var(--ink)}
+.ku-emblem-card p{font-size:13px;margin:0 0 4px;color:var(--muted);line-height:1.4}
+.ku-emblem-card small{font-weight:750;color:var(--ink)}
+.ku-emblem-action{grid-column:1/-1;min-height:44px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:11px;font-weight:750}
+.ku-emblem-action[aria-pressed=true]{background:var(--paper);border-color:var(--ink)}
+.ku-emblem-action:disabled{opacity:.55}
+.ku-empty{padding:16px;border:1px dashed var(--line);border-radius:14px}
+.ku-profile-emblems{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--paper);margin:0 0 14px}
+.ku-profile-emblems a{margin-left:auto}
+body.ku-ecosystem:not(.ku-home-view) #kd-home{display:none!important}
+body.ku-ecosystem .home-intro{display:block;width:100%;max-width:none;box-sizing:border-box;margin:0 0 15px;padding:clamp(20px,4vw,40px);text-align:left;border:1px solid var(--line);border-radius:24px;background:var(--soft);color:var(--ink)}
+body.ku-ecosystem .home-intro h1{font-size:clamp(27px,4vw,45px);line-height:1.12;max-width:none;margin:0;text-align:left;color:var(--ink)}
+body.ku-ecosystem .home-intro h1 span{color:inherit}
+body.ku-ecosystem .home-intro p{font-size:15px;margin:8px 0 0;text-align:left;color:var(--muted);max-width:660px}
+body.ku-ecosystem .home-actions{gap:12px}
+body.ku-ecosystem :is(.home-continue,.daily-card,.home-rank,.rank-bar){border-radius:18px}
+body.ku-ecosystem :is(.skill-grid,.linktiles,.academy-resources,.academy-topics){gap:10px}
+body.ku-ecosystem :is(.skill-link,.linktile,.academy-resources>a){border-radius:15px;min-width:0}
+body.ku-ecosystem :is(.shop-grid,.ku-emblem-grid){align-items:stretch}
+body.ku-ecosystem :is(.store-card,.shop-item){min-width:0;padding:12px}
+body.ku-ecosystem :is(.store-card,.shop-item) :is(.swatch,.store-preview,.preview){min-height:64px;max-height:120px}
+@media(max-width:1050px){
+ body.ku-ecosystem .topbar.ku-shell-ready{grid-template-columns:minmax(0,1fr) auto auto;gap:5px 7px;padding:7px 9px;border-radius:19px}
+ body.ku-ecosystem .topbar>.brand{grid-column:1;grid-row:1;justify-self:start}
+ body.ku-ecosystem .topbar>.head-actions{grid-column:2/4;grid-row:1}
+ body.ku-ecosystem .topbar> :is(#stats,#headerstats){grid-column:2;grid-row:1}
+ body.ku-ecosystem .topbar>details{grid-column:3;grid-row:1}
+ body.ku-ecosystem .topbar> :is(#deskNav,#nav,.mainnav){grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%;border-top:1px solid var(--line);padding-top:4px}
+ body.ku-ecosystem .topbar> :is(#deskNav,#nav,.mainnav)>:is(a,button){min-height:40px;padding:5px 2px;font-size:12px;line-height:1.2}
+ body.ku-ecosystem .topbar> :is(#deskNav,#nav,.mainnav) svg{display:none}
+ body.ku-ecosystem .topbar .ku-emblem-strip{grid-row:3}
+ body.ku-ecosystem :is(.mobile-nav,#bottomNav){display:none!important}
+ body.ku-ecosystem{padding-bottom:0}
+ body.ku-ecosystem .topbar :is(.head-shop,.header-shop,.stat[aria-label="Tienda"],.xp,.header-xp){display:none!important}
+ body.ku-ecosystem .topbar #headerstats .chip:nth-child(2){display:none!important}
+ body.ku-ecosystem .topbar .brand img{width:36px;height:36px}
+ body.ku-ecosystem .topbar :is(.stat,.chip,.header-coins,summary){min-height:39px;padding:6px 8px;font-size:12px}
+}
+@media(max-width:480px){
+ body.ku-ecosystem .topbar :is(.brand-word,.brand>div){font-size:14px;min-width:0;line-height:1.1}
+ body.ku-ecosystem .topbar :is(.brand-rank,#rank,#brandrank){display:none}
+ body.ku-ecosystem .topbar :is(.level-stat,.header-level,.head-level){display:none!important}
+ body.ku-ecosystem .home-intro{padding:20px 16px}
+ body.ku-ecosystem .home-intro p{font-size:14px}
+ .ku-emblem-grid{grid-template-columns:1fr}
+ .ku-emblem-card{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){body.ku-ecosystem .topbar *,body.ku-ecosystem .ku-emblem-page *{transition:none!important;animation:none!important}}
+
+body.ku-ecosystem .ku-store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;align-items:stretch}body.ku-ecosystem .ku-store-grid>:is(.tile,.card){padding:12px;border-radius:16px;min-width:0}body.ku-ecosystem .ku-store-grid :is(.preview,.swatch){height:80px;min-height:0;margin-bottom:8px}body.ku-ecosystem .ku-store-grid h3{margin:6px 0;font-size:16px}
