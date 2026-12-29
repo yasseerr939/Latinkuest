@@ -1,0 +1,51 @@
+/* Practice controls shared by the four Kuest apps */
+:where(.ks-focus,.hk-focus,.session-mode,.gk-focus-session,.in-session){
+  --practice-color:var(--ku-brand,#28563d);
+  --action-inset:max(8px,env(safe-area-inset-bottom));
+}
+:where(.ku-study,.hk-focus,.session-mode,.gk-focus-session,.in-session,.ku-ecosystem) :is(a,button,summary,select,input,textarea):focus-visible{
+  outline:3px solid currentColor!important;outline-offset:3px;box-shadow:0 0 0 3px Canvas,0 0 0 6px CanvasText!important
+}
+:where(.ks-focus,.hk-focus,.session-mode,.gk-focus-session,.in-session) :is(h2,h3,p,button,summary,a,li){
+  overflow-wrap:anywhere;scroll-margin-block:16px 88px
+}
+:where(.ku-study,.hk-focus,.session-mode,.gk-focus-session,.in-session) :is(button,input,select){min-height:44px;touch-action:manipulation}
+:where(.ks-focus,.hk-focus,.session-mode,.gk-focus-session,.in-session) :is(.ks-option,.quiz-options button,.quiz-opt-btn,.focus-question .option,.focus-session .option,#options .option){
+  border-radius:14px!important;font-size:1rem;line-height:1.4;min-height:48px
+}
+.ku-study #ks-session [hidden],.quiz-card .quiz-options button[hidden],.in-session #options [hidden],.ku-study #ks-summary [hidden]{display:none!important}
+.ku-study .ks-continue-level,.ku-study .ks-primary{background:var(--ku-brand);color:white;border-color:var(--ku-brand)}
+.ku-study .ks-focus-exit{min-height:44px;color:var(--ku-brand);background:white}
+.ku-study .ks-pills button{min-height:44px}
+.ku-study #ks-options [lang=ar],.ku-study #ks-context[lang=ar]{font-size:1.45rem;line-height:1.85}
+.ku-study .ku-corrections{margin-block:18px;text-align:start}
+.ku-corrections details{border-top:1px solid var(--ku-line);padding-block:6px;line-height:1.55}
+.ku-corrections summary{padding:10px 0;cursor:pointer;font-weight:700}
+.ku-corrections strong{color:var(--ku-brand)}
+.ku-corrections p{margin-block:6px}
+.ku-feedback-detail{font-weight:500;line-height:1.45;margin-top:4px}
+.ku-flag-description{font-size:1rem!important;line-height:1.4;text-align:center;padding:8px;overflow:auto}
+#quiz-feedback.game-learning-note{height:auto;max-height:none;overflow:visible}
+#ks-session .ks-actions button,.hk-focus .quiz-next button,.session-mode .questionfooter .primary,.session-mode [data-act=next],#capital-continue,#quiz #next{
+  border-radius:14px!important;min-height:48px;font-weight:700;line-height:1.35
+}
+#ks-session .ks-actions button{width:100%}
+@media screen and (max-width:760px),screen and (max-height:740px){
+ .ks-focus #ks-session .ks-actions,.hk-focus .quiz-next,.session-mode .focus-question .questionfooter,
+ .session-mode .focus-session [data-act=next],.gk-focus-session #capital-continue:not([hidden]),.in-session #quiz #next:not([hidden]){
+  position:sticky;bottom:var(--action-inset);z-index:5;isolation:isolate;margin-top:12px;
+ }
+ .ks-focus #ks-session .ks-actions,.hk-focus .quiz-next,.session-mode .focus-question .questionfooter{
+  background:var(--card,var(--surface,#fff));border-radius:14px;box-shadow:0 3px 14px #0001
+ }
+ .ks-focus #ks-feedback,.hk-focus #quizFeedback,.session-mode #answerFeedback{scroll-margin-block:12px 82px}
+ .ks-focus #taller,.hk-focus .quiz-card,.session-mode .focus-question{padding-bottom:calc(12px + var(--action-inset))}
+ .ku-study .ks-pills{flex-wrap:wrap}
+ .ku-study .ks-option{padding:10px 12px}
+ .ku-study .ks-feedback,.hk-focus .feedback{padding:12px;line-height:1.48}
+ .ku-study .ks-option .ks-letter{min-width:24px}
+ .session-mode input,.session-mode select,.ku-study input{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ :where(.ku-study,.ku-ecosystem,.in-session) *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
